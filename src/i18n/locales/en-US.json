@@ -1,0 +1,161 @@
+{
+  "banner": {
+    "headline": "BUILD YOUR OWN PROFIT. ONLINE.",
+    "sub": "CSGO Balance Flipping Calculator"
+  },
+  "sidebar": {
+    "calculator": "Calculator",
+    "history": "History",
+    "params": "Parameters",
+    "settings": "Settings"
+  },
+  "footer": {
+    "find": "FIND",
+    "home": "HOME",
+    "onlineStore": "ONLINE STORE",
+    "serviceSupport": "SERVICE & SUPPORT",
+    "copyright": "Copyright",
+    "browser": "This site is best viewed with browser versions 3.0 and higher."
+  },
+  "common": {
+    "loading": "Loading...",
+    "cny": "CNY",
+    "days": "days",
+    "d": "d",
+    "placeholder": "e.g."
+  },
+  "category": {
+    "Rifle": "Rifle",
+    "Pistol": "Pistol",
+    "SMG": "SMG",
+    "Shotgun": "Shotgun",
+    "Sniper": "Sniper",
+    "Knife": "Knife",
+    "Gloves": "Gloves",
+    "Other": "Other"
+  },
+  "calculator": {
+    "title": "Add Skin",
+    "cardTitle": "Skin Details",
+    "category": "Category",
+    "series": "Series",
+    "skinName": "Skin Name",
+    "wear": "Wear",
+    "wearValue": "Wear Value",
+    "buyPrice": "BUFF Buy Price (CNY)",
+    "steamPrice": "Steam Market Reference (CNY)",
+    "cooldownDays": "Cooldown Days",
+    "addRecord": "ADD RECORD",
+    "calculate": "CALCULATE",
+    "placeholder": {
+      "series": "e.g. AK-47",
+      "skinName": "e.g. Redline",
+      "wearValue": "e.g. 0.1543",
+      "buyPrice": "e.g. 1000",
+      "steamPrice": "e.g. 1500"
+    }
+  },
+  "wear": {
+    "FN": "Factory New",
+    "MW": "Minimal Wear",
+    "FT": "Field-Tested",
+    "WW": "Well-Worn",
+    "BS": "Battle-Scarred"
+  },
+  "history": {
+    "title": "Skin Records",
+    "cardTitle": "Profit Tracker",
+    "empty": "No records yet. Add a skin record above.",
+    "header": {
+      "category": "Category",
+      "buyPrice": "Buy Price",
+      "expectedSell": "Expected Sell",
+      "expectedProfit": "Expected Profit",
+      "cooldownEnd": "Cooldown End",
+      "discountRate": "Discount Rate",
+      "actualSellPrice": "Actual Sell Price",
+      "actualProfit": "Actual Profit",
+      "actualDiscountRate": "Actual Discount Rate",
+      "deviation": "Deviation",
+      "expectedROI": "Expected ROI",
+      "actualROI": "Actual ROI"
+    },
+    "action": {
+      "delete": "Delete",
+      "confirm": "Confirm",
+      "fill": "Fill",
+      "purchase": "Purchase"
+    },
+    "status": {
+      "sold": "Sold",
+      "ready": "Ready",
+      "cooling": "Cooling",
+      "calculated": "Calculated"
+    },
+    "verdict": {
+      "recommend": "Recommended",
+      "notRecommend": "Not Recommended"
+    },
+    "placeholder": {
+      "actualPrice": "Enter actual price"
+    }
+  },
+  "params": {
+    "title": "Parameters",
+    "cardTitle": "Fees & Defaults",
+    "marketFee": "Steam Market Fee Rate (%)",
+    "platformFee": "Steam Platform Fee Rate (%)",
+    "defaultCooldown": "Default Cooldown Days",
+    "summary": "Total Fee Rate",
+    "coefficient": "Post-Fee Coefficient",
+    "save": "SAVE",
+    "dictTitle": "Skin Dictionary",
+    "dictDesc": "Automatically collected from your input. Deleting entries does not affect existing records.",
+    "addSeries": "Add Series",
+    "addSkin": "Add Skin",
+    "rename": "Rename",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "seriesName": "Series Name",
+    "skinName": "Skin Name",
+    "noData": "No dictionary data yet. Records entered in the calculator will appear here."
+  },
+  "settings": {
+    "title": "Settings",
+    "cardTitle": "App Info",
+    "recordCount": "Record Count",
+    "version": "Version",
+    "storage": "Storage",
+    "reset": "Reset All Settings",
+    "language": "Language",
+    "dataManagement": "Data Management",
+    "exportCsv": "Export CSV",
+    "exportJson": "Export JSON",
+    "exportAllRecords": "Export All Records",
+    "resetDictionary": "Reset Skin Dictionary",
+    "resetDictConfirm": "Reset skin dictionary? This cannot be undone.",
+    "resetAllConfirm": "Reset all settings? This cannot be undone."
+  },
+  "filter": {
+    "title": "Filter & Sort",
+    "allCategories": "All Categories",
+    "allStatus": "All Status",
+    "series": "Series Filter",
+    "discountMin": "Discount Min",
+    "discountMax": "Discount Max",
+    "sortBy": "Sort By",
+    "sortDate": "Date",
+    "sortDiscount": "Discount",
+    "sortProfit": "Profit",
+    "asc": "Ascending",
+    "desc": "Descending",
+    "reset": "Reset Filters",
+    "summary": {
+      "totalPurchased": "Total Purchased",
+      "totalSold": "Total Sold",
+      "totalProfit": "Total Profit",
+      "avgDiscount": "Avg Discount Rate"
+    }
+  }
+}

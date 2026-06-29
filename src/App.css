@@ -1,0 +1,962 @@
+/* ================================
+   Dell 1996 Design System — CSGO 倒余额计算器
+   Based on DESIGN.md tokens
+   ================================ */
+
+/* --- Design Tokens --- */
+:root {
+  /* Brand colors */
+  --primary: #e91d2a;
+  --on-primary: #ffffff;
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --ink: #000000;
+  --frame-ink: #000000;
+  --yellow-sticker: #fcc20f;
+  --purple-stripe: #6a26a4;
+  --link: #0000ee;
+
+  /* Ribbon-card tints */
+  --tint-olive: #8e8a25;
+  --tint-sage: #b3bd95;
+  --tint-salmon: #d77a7a;
+  --tint-peach: #e6915d;
+
+  /* Typography families */
+  --font-display: 'Arial Black', 'Helvetica', system-ui, sans-serif;
+  --font-heading: 'Helvetica', 'Arial', system-ui, sans-serif;
+  --font-body: 'Times New Roman', 'Times', serif;
+
+  /* Spacing tokens (base 4px) */
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-s: 6px;
+  --space-sm: 8px;
+  --space-m: 10px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-xxl: 24px;
+  --space-section-sm: 32px;
+  --space-section: 40px;
+  --space-section-lg: 48px;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ================================
+   1. Page Frame — 8px black border
+   ================================ */
+.page-frame {
+  border: 8px solid var(--frame-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ================================
+   2. Top Banner — black bar
+   ================================ */
+.top-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--frame-ink);
+  color: var(--canvas);
+  padding: 12px 16px;
+}
+
+.banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.banner-headline {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--canvas);
+}
+
+.banner-sub {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.35;
+  color: #cccccc;
+}
+
+.banner-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.phone-callout {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* ================================
+   3. App Layout (Sidebar + Main)
+   ================================ */
+.app-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--space-section-sm) var(--space-lg);
+  background: var(--canvas);
+  min-width: 0;
+}
+
+/* ================================
+   4. Section Eyebrows
+   ================================ */
+.section-eyebrow-olive {
+  background: var(--tint-olive);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.0;
+  padding: 18px 16px;
+  margin-bottom: var(--space-section-sm);
+}
+
+.section-eyebrow-salmon {
+  background: var(--tint-salmon);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.0;
+  padding: 18px 16px;
+  margin-bottom: var(--space-section-sm);
+  margin-top: var(--space-section);
+}
+
+/* ================================
+   5. Ribbon Cards
+   ================================ */
+.ribbon-card {
+  border: 1px solid var(--frame-ink);
+  margin-bottom: var(--space-section-sm);
+}
+
+.ribbon-card-title {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--frame-ink);
+  text-transform: uppercase;
+}
+
+.ribbon-card-body-sage {
+  background: var(--tint-sage);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 16px 20px;
+}
+
+.ribbon-card-body-peach {
+  background: var(--tint-peach);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 16px 20px;
+}
+
+/* ================================
+   6. Form Inputs
+   ================================ */
+.input-group {
+  margin-bottom: 14px;
+}
+
+.input-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.input-group label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.input-group .text-input {
+  display: block;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--frame-ink);
+  border-radius: 0;
+  padding: 4px 6px;
+  outline: none;
+}
+
+.input-group .text-input:focus {
+  background: #fffff0;
+}
+
+/* ================================
+   7. Buttons
+   ================================ */
+.button-primary {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--on-primary);
+  background: var(--frame-ink);
+  border: 1px solid var(--frame-ink);
+  border-radius: 0;
+  padding: 6px 16px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.button-bar {
+  margin-top: var(--space-lg);
+  text-align: right;
+}
+
+/* ================================
+   8. Result rows (table-like)
+   ================================ */
+.input-hint {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #666;
+  margin-top: var(--space-xl);
+}
+
+.result-table {
+  width: 100%;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.result-row + .result-row {
+  border-top: 1px solid var(--ink);
+}
+
+.result-label {
+  font-weight: 400;
+}
+
+.result-value {
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.result-value.fee {
+  color: var(--ink);
+}
+
+.result-value.profit {
+  font-weight: 700;
+}
+
+.result-value.loss {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.result-divider {
+  border-top: 2px solid var(--ink);
+  margin: 6px 0;
+}
+
+/* Verdict */
+.verdict-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid var(--ink);
+  text-align: center;
+}
+
+.verdict-text {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.verdict-text.profitable {
+  color: var(--ink);
+}
+
+.verdict-text.unprofitable {
+  color: var(--primary);
+}
+
+/* Cooldown */
+.cooldown-row {
+  text-align: center;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ================================
+   9. Footer
+   ================================ */
+.footer-band {
+  border-top: 1px solid var(--frame-ink);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-nav-sep {
+  color: #888;
+}
+
+.footer-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-legal {
+  margin-bottom: var(--space-xs);
+}
+
+.footer-browser {
+  color: #666;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* ================================
+   10. Skin Entry Form
+   ================================ */
+
+/* Select dropdown */
+select.text-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--canvas);
+  cursor: pointer;
+  padding-right: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23000'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+}
+
+/* Side-by-side form columns */
+.form-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.form-col {
+  flex: 1;
+}
+
+.form-col .text-input {
+  width: 100%;
+}
+
+/* Narrow cooldown input */
+.cooldown-input {
+  max-width: 120px;
+}
+
+/* ================================
+   11. Record List (Card style)
+   ================================ */
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.record-card {
+  border: 1px solid var(--frame-ink);
+  background: var(--canvas);
+}
+
+.record-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--frame-ink);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.record-number {
+  color: #888;
+  font-weight: 400;
+  min-width: 28px;
+}
+
+.record-skin {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.record-wear {
+  font-weight: 400;
+  color: #555;
+}
+
+/* Status badges */
+.record-status {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--frame-ink);
+  line-height: 1.0;
+}
+
+.status-cooling {
+  background: var(--tint-sky);
+  color: var(--ink);
+}
+
+.status-ready {
+  background: var(--yellow-sticker);
+  color: var(--ink);
+}
+
+.status-sold {
+  background: var(--tint-sage);
+  color: var(--ink);
+}
+
+/* Record body (data grid) */
+.record-body {
+  padding: 10px 12px;
+}
+
+.record-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+}
+
+.record-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  border-bottom: 1px solid #ccc;
+}
+
+.record-label {
+  color: #555;
+  font-weight: 400;
+}
+
+.record-value {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.record-value.profit {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.record-value.loss {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Actual sell price row */
+.record-actual-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--frame-ink);
+}
+
+.actual-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.actual-input {
+  flex: 1;
+  max-width: 160px;
+  padding: 3px 6px !important;
+  font-size: 13px !important;
+}
+
+/* Comparison section */
+.record-comparison {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--frame-ink);
+}
+
+.record-comparison-detail {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* Record action buttons */
+.record-actions {
+  margin-top: 8px;
+  text-align: right;
+}
+
+/* Small button variant */
+.btn-sm {
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+}
+
+/* ================================
+   12. Button Secondary (delete)
+   ================================ */
+.button-secondary {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--frame-ink);
+  border-radius: 0;
+  padding: 6px 16px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+/* ================================
+   13. Sidebar
+   ================================ */
+.sidebar {
+  width: 140px;
+  flex-shrink: 0;
+  background: var(--canvas);
+  border-right: 1px solid var(--frame-ink);
+  padding: var(--space-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sidebar-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--ink);
+  background: var(--canvas);
+  border: none;
+  border-radius: 0;
+  padding: 10px 16px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.sidebar-item.active {
+  background: var(--frame-ink);
+  color: var(--canvas);
+}
+
+.sidebar-item:hover {
+  background: #eee;
+}
+
+.sidebar-item.active:hover {
+  background: var(--frame-ink);
+}
+
+/* ================================
+   14. Params View
+   ================================ */
+.params-input {
+  max-width: 200px;
+}
+
+.params-summary {
+  margin-top: var(--space-lg);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  background: var(--canvas);
+}
+
+/* ================================
+   15. Settings View
+   ================================ */
+.settings-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  border-bottom: 1px solid #ccc;
+}
+
+.settings-label {
+  font-weight: 400;
+  color: #555;
+}
+
+.settings-value {
+  font-weight: 700;
+}
+
+.lang-select {
+  max-width: 120px;
+  font-size: 13px !important;
+  padding: 2px 6px !important;
+}
+
+/* ================================
+   16. Autocomplete Dropdown
+   ================================ */
+.autocomplete-wrapper {
+  position: relative;
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--canvas);
+  border: 1px solid var(--frame-ink);
+  border-top: none;
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.autocomplete-item {
+  padding: 4px 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item-active {
+  background: #fffff0;
+}
+
+/* ================================
+   17. Dictionary Tree (ParamsView)
+   ================================ */
+.dict-add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.dict-add-skin-row {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.dict-input {
+  flex: 1;
+  max-width: 260px;
+  font-size: 13px !important;
+  padding: 3px 6px !important;
+}
+
+.dict-tree {
+  margin-top: 8px;
+}
+
+.dict-series-item {
+  border: 1px solid var(--frame-ink);
+  margin-bottom: 6px;
+  background: var(--canvas);
+}
+
+.dict-series-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid #ddd;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.dict-series-name {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dict-series-name.clickable:hover {
+  text-decoration: underline;
+}
+
+.dict-count {
+  font-weight: 400;
+  color: #888;
+  font-size: 12px;
+}
+
+.dict-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.dict-skin-list {
+  padding: 6px 10px 6px 24px;
+  background: #f8f8f8;
+}
+
+.dict-skin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+  border-bottom: 1px dotted #ccc;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.dict-skin-name {
+  font-weight: 400;
+}
+
+.dict-rename-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+}
+
+.rename-input {
+  flex: 1;
+  max-width: 200px;
+  font-size: 13px !important;
+  padding: 2px 6px !important;
+}
+
+.btn-xs {
+  padding: 2px 6px !important;
+  font-size: 10px !important;
+}
+
+.btn-danger {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+/* ================================
+   18. Filter Bar & Summary Cards
+   ================================ */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.summary-card {
+  border: 1px solid var(--frame-ink);
+  background: var(--canvas);
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.summary-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.summary-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.summary-value.profit {
+  color: var(--ink);
+}
+
+.summary-value.loss {
+  color: var(--primary);
+}
+
+/* Filter bar */
+.filter-bar {
+  margin-bottom: 12px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-end;
+  margin-bottom: 6px;
+}
+
+.filter-row-export {
+  justify-content: flex-end;
+  border-top: 1px solid #ccc;
+  padding-top: 6px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.filter-label {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.filter-select {
+  font-size: 12px !important;
+  padding: 2px 20px 2px 6px !important;
+  max-width: 140px;
+}
+
+.filter-input {
+  font-size: 12px !important;
+  padding: 2px 6px !important;
+  max-width: 80px;
+}
+
+/* ================================
+   19. Settings Actions
+   ================================ */
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirm-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}

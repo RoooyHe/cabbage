@@ -1,0 +1,161 @@
+{
+  "banner": {
+    "headline": "BUILD YOUR OWN PROFIT. ONLINE.",
+    "sub": "CSGO 倒余额计算器"
+  },
+  "sidebar": {
+    "calculator": "计算器",
+    "history": "历史记录",
+    "params": "参数管理",
+    "settings": "设置"
+  },
+  "footer": {
+    "find": "FIND",
+    "home": "HOME",
+    "onlineStore": "ONLINE STORE",
+    "serviceSupport": "SERVICE & SUPPORT",
+    "copyright": "Copyright",
+    "browser": "This site is best viewed with browser versions 3.0 and higher."
+  },
+  "common": {
+    "loading": "加载中...",
+    "cny": "CNY",
+    "days": "天",
+    "d": "d",
+    "placeholder": "例如"
+  },
+  "category": {
+    "Rifle": "步枪",
+    "Pistol": "手枪",
+    "SMG": "冲锋枪",
+    "Shotgun": "霰弹枪",
+    "Sniper": "狙击枪",
+    "Knife": "刀",
+    "Gloves": "手套",
+    "Other": "其他"
+  },
+  "calculator": {
+    "title": "添加饰品",
+    "cardTitle": "填写饰品信息",
+    "category": "类别",
+    "series": "系列",
+    "skinName": "皮肤名称",
+    "wear": "磨损度",
+    "wearValue": "磨损值",
+    "buyPrice": "BUFF买入价 (CNY)",
+    "steamPrice": "Steam市场参考价 (CNY)",
+    "cooldownDays": "冷却天数",
+    "addRecord": "ADD RECORD",
+    "calculate": "CALCULATE",
+    "placeholder": {
+      "series": "例如: AK-47",
+      "skinName": "例如: Redline",
+      "wearValue": "例如: 0.1543",
+      "buyPrice": "例如: 1000",
+      "steamPrice": "例如: 1500"
+    }
+  },
+  "wear": {
+    "FN": "崭新出厂",
+    "MW": "略有磨损",
+    "FT": "久经沙场",
+    "WW": "破损不堪",
+    "BS": "战痕累累"
+  },
+  "history": {
+    "title": "饰品记录",
+    "cardTitle": "盈亏追踪",
+    "empty": "暂无记录，请在上方添加一条饰品记录",
+    "header": {
+      "category": "类别",
+      "buyPrice": "买入价",
+      "expectedSell": "预期卖出",
+      "expectedProfit": "预期利润",
+      "cooldownEnd": "冷却到期",
+      "discountRate": "折扣率",
+      "actualSellPrice": "实际卖出价",
+      "actualProfit": "实际利润",
+      "actualDiscountRate": "实际折扣率",
+      "deviation": "偏差",
+      "expectedROI": "预期 ROI",
+      "actualROI": "实际 ROI"
+    },
+    "action": {
+      "delete": "删除",
+      "confirm": "确认",
+      "fill": "填写",
+      "purchase": "购入"
+    },
+    "status": {
+      "sold": "已售",
+      "ready": "可填写",
+      "cooling": "冷却中",
+      "calculated": "已计算"
+    },
+    "verdict": {
+      "recommend": "推荐购买",
+      "notRecommend": "不推荐购买"
+    },
+    "placeholder": {
+      "actualPrice": "输入实际售价"
+    }
+  },
+  "params": {
+    "title": "参数管理",
+    "cardTitle": "费率与默认值",
+    "marketFee": "Steam 市场服务费率 (%)",
+    "platformFee": "Steam 平台服务费率 (%)",
+    "defaultCooldown": "默认冷却天数",
+    "summary": "总手续费率",
+    "coefficient": "扣除手续费后系数",
+    "save": "保存",
+    "dictTitle": "皮肤字典",
+    "dictDesc": "自动收集您输入过的系列和皮肤名称。可手动管理（删除不会影响历史记录原始值）。",
+    "addSeries": "添加系列",
+    "addSkin": "添加皮肤",
+    "rename": "重命名",
+    "delete": "删除",
+    "cancel": "取消",
+    "confirm": "确认",
+    "seriesName": "系列名称",
+    "skinName": "皮肤名称",
+    "noData": "暂无字典数据，在计算器中输入记录后会自动生成。"
+  },
+  "settings": {
+    "title": "设置",
+    "cardTitle": "应用信息",
+    "recordCount": "当前记录数",
+    "version": "版本",
+    "storage": "存储方式",
+    "reset": "重置所有设置",
+    "language": "语言",
+    "dataManagement": "数据管理",
+    "exportCsv": "导出 CSV",
+    "exportJson": "导出 JSON",
+    "exportAllRecords": "导出全部记录",
+    "resetDictionary": "重置皮肤字典",
+    "resetDictConfirm": "确定重置皮肤字典？此操作不可撤销。",
+    "resetAllConfirm": "确定重置所有设置？此操作不可撤销。"
+  },
+  "filter": {
+    "title": "筛选与排序",
+    "allCategories": "全部分类",
+    "allStatus": "全部状态",
+    "series": "系列筛选",
+    "discountMin": "折扣率最低",
+    "discountMax": "折扣率最高",
+    "sortBy": "排序",
+    "sortDate": "按日期",
+    "sortDiscount": "按折扣率",
+    "sortProfit": "按利润",
+    "asc": "升序",
+    "desc": "降序",
+    "reset": "重置筛选",
+    "summary": {
+      "totalPurchased": "总购入",
+      "totalSold": "总售出",
+      "totalProfit": "总利润",
+      "avgDiscount": "平均折扣率"
+    }
+  }
+}
